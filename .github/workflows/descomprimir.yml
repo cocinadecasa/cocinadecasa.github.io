@@ -1,0 +1,23 @@
+name: Descomprimir landing
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  descomprimir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Descomprimir y publicar en la raiz
+        run: |
+          set -e
+          unzip -o landing-github-pages.zip
+          rm -f landing-github-pages.zip
+          ls -la
+          test -f index.html
+          rm -f .github/workflows/descomprimir.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Actualizar landing: precios y selector de reserva"
+          git push
