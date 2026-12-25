@@ -159,7 +159,7 @@ footer a{color:#ffc46b}
    Leer lassen, bis die deutsche Brevo-Liste + Double-Opt-in stehen. */
 const CONFIG = {
   formEndpoint: "https://b0553c6b.sibforms.com/serve/MUIFACfh366kMDSOxe4ESAxkU9vvrYY1q9HaD5xrM9SzMEkfHxQL8RrZNAduGsV17XHu9_PtD4PtyIimJ9MfigxBUk_0jgmJw9jwLOc04cWP22wJnrLcVLEpJFJ_OVgGuuaktt44H-qRuZStc_L8h5VPtrsX1eevr9uClAc7ITZY0Dn63ziwqUkHMmtP_hgI-2EsFnoCAU-QF81BXw==",
-  leseprobeUrl: "leseprobe-cocina-de-casa.pdf",
+  
   startDatum: "2027-02-01"
 };
 /* ===================================================== */
@@ -178,8 +178,8 @@ document.getElementById("formular").addEventListener("submit", async (e) => {
   if (!ok) { msg.className = "error"; msg.textContent = "Bitte setze das Häkchen, damit wir dir die Leseprobe senden dürfen."; return; }
   if (!CONFIG.formEndpoint) {
     msg.className = "ok";
-    msg.innerHTML = "Danke! Die Anmeldung öffnet in Kürze. Lade dir die Leseprobe schon jetzt herunter: " +
-      '<a href="' + CONFIG.leseprobeUrl + '" download>kostenlose Leseprobe (PDF)</a>';
+    msg.innerHTML = "Danke! Die Anmeldung öffnet in Kürze.";
+      
     return;
   }
   try {
@@ -190,8 +190,8 @@ document.getElementById("formular").addEventListener("submit", async (e) => {
     await fetch(CONFIG.formEndpoint, { method: "POST", mode: "no-cors",
       headers: {"Content-Type": "application/x-www-form-urlencoded"}, body: daten });
     msg.className = "ok";
-    msg.innerHTML = "Kostenlose Reservierung erhalten! Heute wird nichts bezahlt; Zahlung im Februar 2027. Bitte bestätige die E-Mail in deinem Postfach. Die Leseprobe kannst du auch gleich herunterladen: " +
-      '<a href="' + CONFIG.leseprobeUrl + '" download>kostenlose Leseprobe (PDF)</a>';
+    msg.innerHTML = "Kostenlose Reservierung erhalten! Heute wird nichts bezahlt; Zahlung im Februar 2027. Bitte bestätige deine Anmeldung über die E-Mail in deinem Postfach, um die kostenlose Leseprobe zu erhalten.";
+      
     e.target.reset();
   } catch {
     msg.className = "error";
