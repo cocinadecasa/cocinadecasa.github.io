@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cocina de Casa — 7 comidas para 4 por menos de 50 € | Muestra gratuita</title>
-<meta name="description" content="Descarga gratis 3 recetas completas con gramos y coste calculado. Libro 1: 8 semanas, 56 comidas principales para 4 personas, ninguna pasa de 7 €. Lanzamiento en febrero de 2027.">
+<meta name="description" content="Recibe gratis 3 recetas completas tras confirmar tu registro con gramos y coste calculado. Libro 1: 8 semanas, 56 comidas principales para 4 personas, ninguna pasa de 7 €. Lanzamiento en febrero de 2027.">
 <meta property="og:title" content="Cocina de Casa — Muestra gratuita de 3 recetas">
 <meta property="og:description" content="7 comidas principales para 4 personas por menos de 50 € la semana. Sin letra pequeña.">
 <meta property="og:type" content="website">
@@ -121,7 +121,7 @@ footer a{color:#ffc46b}
   <section id="registro"><div class="registro">
     <div>
       <h2>Regístrate gratis y recibe la muestra</h2>
-      <p>Déjanos tu email y te enviamos el PDF con las 3 recetas. Elige qué quieres reservar: la reserva es gratuita, sin pago ahora; el pago será en febrero de 2027.</p>
+      <p>Déjanos tu email, confirma tu registro en el correo que te enviamos y recibirás el PDF con las 3 recetas. Elige qué quieres reservar: la reserva es gratuita, sin pago ahora; el pago será en febrero de 2027.</p>
       <div class="cuenta">Faltan <b id="dias">—</b> días para el lanzamiento</div>
       <p class="nota">Reserva gratuita: hoy no se vende ni se cobra nada. Pago en febrero de 2027.</p>
     </div>
@@ -158,7 +158,7 @@ footer a{color:#ffc46b}
    formEndpoint: formulario Brevo de Cocina de Casa. */
 const CONFIG = {
   formEndpoint: "https://b0553c6b.sibforms.com/serve/MUIFAP0JxWoN-50toGVjTaRki4TSXHoTW_sSUwwS2lOl9HARonRmzinhutKbNMxDVVel0NI_DWOiX5mI9dY-idt-ECUkXGdEaW2KRynsWuGNme-OYB3UuoaY7NiO7gsSf1GhskEtTe6CMwcnmVRC0m-63ZqgakMv4ow9cl5NaBbV8vt9rcO-7gp4MaaBtnwWiAveqFApP7-a_PNiYA==",
-  muestraUrl: "muestra-cocina-de-casa.pdf",
+  
   fechaLanzamiento: "2027-02-01"
 };
 /* ===================================================== */
@@ -177,8 +177,8 @@ document.getElementById("formulario").addEventListener("submit", async (e) => {
   if (!ok) { msg.className = "error"; msg.textContent = "Marca la casilla de consentimiento para poder enviarte la muestra."; return; }
   if (!CONFIG.formEndpoint) {
     msg.className = "ok";
-    msg.innerHTML = "¡Gracias! El registro abre en breve. Mientras tanto, descarga tu muestra: " +
-      '<a href="' + CONFIG.muestraUrl + '" download>muestra gratuita (PDF)</a>';
+    msg.innerHTML = "¡Gracias! El registro abre en breve.";
+      
     return;
   }
   try {
@@ -199,8 +199,8 @@ document.getElementById("formulario").addEventListener("submit", async (e) => {
       body: datos
     });
     msg.className = "ok";
-    msg.innerHTML = "¡Reserva gratuita hecha! Sin pago ahora; el pago será en febrero de 2027. Revisa tu email. También puedes descargar la muestra ahora: " +
-      '<a href="' + CONFIG.muestraUrl + '" download>muestra gratuita (PDF)</a>';
+    msg.innerHTML = "¡Reserva gratuita hecha! Sin pago ahora; el pago será en febrero de 2027. Revisa tu email y confirma tu registro para recibir tu muestra gratuita.";
+      
     e.target.reset();
   } catch {
     msg.className = "error";
