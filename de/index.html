@@ -146,7 +146,7 @@ footer a{color:#ffc46b}
       <button class="cta" type="submit">Kostenlos reservieren und Leseprobe senden</button>
       <div id="mensaje" role="status"></div>
       <p class="nota">Kein Spam. Nur die Leseprobe und der Hinweis zum Start.</p>
-    </form>
+    </form><div id="gracias" role="status" style="display:none;background:#ffffff;border:2px solid #2e7d32;border-radius:16px;padding:28px 24px;text-align:center"></div>
   </div></section>
 </main>
 <footer><div class="wrap">
@@ -190,7 +190,7 @@ document.getElementById("formular").addEventListener("submit", async (e) => {
     await fetch(CONFIG.formEndpoint, { method: "POST", mode: "no-cors",
       headers: {"Content-Type": "application/x-www-form-urlencoded"}, body: daten });
     msg.className = "ok";
-    msg.innerHTML = "Kostenlose Reservierung erhalten! Heute wird nichts bezahlt; Zahlung im Februar 2027. Bitte bestätige deine Anmeldung über die E-Mail in deinem Postfach, um die kostenlose Leseprobe zu erhalten.";
+    const gracias = document.getElementById("gracias"); gracias.innerHTML = "<h3 style=\"font-size:1.8rem;margin:0 0 12px\">Vielen Dank für deine Anmeldung!</h3><p style=\"font-size:1.2rem;line-height:1.5;margin:0\">Bitte prüfe dein E-Mail-Postfach und bestätige deine Anmeldung, um deine kostenlose Leseprobe zu erhalten. Ohne Bestätigung wird die Leseprobe nicht versendet." + (reservierung === "Nur kostenlose Leseprobe" ? "</p>" : "<br>Deine Reservierung ist kostenlos: Heute wird nichts bezahlt; Zahlung im Februar 2027.</p>"); e.target.style.display = "none"; gracias.style.display = "block"; gracias.scrollIntoView({behavior:"smooth",block:"center"});
       
     e.target.reset();
   } catch {
